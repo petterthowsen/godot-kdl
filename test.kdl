@@ -1,0 +1,79 @@
+// Example KDL document for testing
+
+package name="godot-kdl" version="1.0.0" {
+    description "KDL parser and writer for Godot 4"
+    author "GDScript Developer"
+    license "MIT"
+
+    // Dependencies
+    dependencies {
+        (library)godot version="4.0" required=#true
+    }
+
+    // Features showcase
+    features {
+        // Different string types
+        strings {
+            simple hello-world
+            quoted "Hello, World!"
+            multiline """
+                This is a multiline string
+                with multiple lines
+                and proper dedenting
+                """
+        }
+
+        // Number formats
+        numbers {
+            decimal 42
+            negative -17
+            float 3.14159
+            scientific 6.022e23
+            hex 0xDEADBEEF
+            octal 0o755
+            binary 0b11010
+        }
+
+        // Special values
+        special {
+            truth #true
+            lies #false
+            nothing #null
+            infinity #inf
+            neg-infinity #-inf
+            not-a-number #nan
+        }
+
+        // Properties and arguments
+        mixed arg1 arg2 key1="value1" arg3 key2=123
+    }
+
+    // Nested structure
+    config {
+        database {
+            host "localhost"
+            port 5432
+            credentials user="admin" password="secret"
+        }
+
+        logging {
+            level "debug"
+            outputs {
+                console enabled=#true
+                file path="app.log" max-size=1048576
+            }
+        }
+    }
+}
+
+// Multiple top-level nodes
+metadata {
+    created "2024-12-21"
+    updated "2025-01-08"
+    tags "gdscript" "godot" "kdl" "parser"
+}
+
+// Comments are preserved in parsing
+/* Multi-line
+   comment block */
+settings theme="dark" font-size=14
